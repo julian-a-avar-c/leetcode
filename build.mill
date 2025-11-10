@@ -1,0 +1,14 @@
+package build
+import mill.*, scalalib.*
+
+object `package` extends ScalaModule {
+  def scalaVersion  = "3.7.3"
+  def scalacOptions = Seq(
+    "-source:future",
+    "-language:experimental.modularity"
+  )
+  def mvnDeps       = Seq(
+    mvn"com.lihaoyi::scalatags:0.13.1",
+    mvn"com.lihaoyi::os-lib:0.11.4"
+  )
+}
